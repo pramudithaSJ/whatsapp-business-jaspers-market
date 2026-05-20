@@ -46,10 +46,8 @@ module.exports = class AI {
    */
   static async generateCallResponse(userMessage) {
     const response = await client.messages.create({
-
       model: "claude-sonnet-4-6",
       max_tokens: 200,
-      azure
       system:
         SYSTEM_PROMPT +
         "\n\n## CALL RESPONSE STYLE\n" +
@@ -63,17 +61,15 @@ module.exports = class AI {
 
   static async generateCallGreeting() {
     const response = await client.messages.create({
-
       model: "claude-sonnet-4-6",
-      max_tokens: 256,
-      azure
+      max_tokens: 100,
       system: SYSTEM_PROMPT,
       messages: [
         {
           role: "user",
           content:
-            "A customer just called. Give a short, warm greeting to open the call. " +
-            "One or two sentences maximum. Natural spoken language only.",
+            "A customer just called. Greet them in ONE short sentence (max 10 words). " +
+            "Natural spoken language. No markdown.",
         },
       ],
     });
